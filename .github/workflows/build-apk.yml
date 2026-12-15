@@ -43,19 +43,22 @@ jobs:
           if [ -f "index.html" ]; then
             cp index.html www/index.html
           else
-            cat << 'EOF' > www/index.html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Библиотечный блокнот</title>
-</head>
-<body>
-  <h1>Библиотечный блокнот</h1>
-</body>
-</html>
-EOF
+            python3 - << 'PY'
+          html = """<!DOCTYPE html>
+          <html lang="ru">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Библиотечный блокнот</title>
+          </head>
+          <body>
+            <h1>Библиотечный блокнот</h1>
+          </body>
+          </html>
+          """
+          with open("www/index.html", "w", encoding="utf-8") as f:
+              f.write(html.strip() + "\n")
+          PY
           fi
 
       - name: Build Capacitor Android Project
