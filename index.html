@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Библиотечный блокнот</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#D9C9B9',
+            paperLight: '#E7DACD',
+            paperDark: '#C8B5A2',
+            ink: '#4A423A',
+            leather: '#8D7B68',
+            stamp: '#7A6F66',
+            terracotta: '#C98E65'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --paper: #D9C9B9;
+      --paper-light: #E7DACD;
+      --paper-dark: #C8B5A2;
+      --ink: #4A423A;
+      --leather: #8D7B68;
+      --stamp: #7A6F66;
+      --terracotta: #C98E65;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.ruling-active {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.09), transparent 40%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(141, 123, 104, 0.11) 31px,
+          rgba(141, 123, 104, 0.11) 32px
+        );
+    }
+
+    body.no-ruling-lines {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.09), transparent 40%);
+    }
+
+    /* Увлажнение бумаги / влажность страниц */
+    body.humidity-dry .card-surface {
+      background-color: rgba(235, 224, 212, 0.96);
+      border-color: rgba(141, 123, 104, 0.42);
+    }
+
+    body.humidity-balanced .card-surface {
+      background-color: rgba(231, 218, 205, 0.95);
+      border-color: rgba(141, 123, 104, 0.48);
+    }
+
+    body.humidity-damp .card-surface {
+      background-color: rgba(221, 205, 189, 0.96);
+      border-color: rgba(122, 111, 102, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 244, 0.35), 0 4px 14px rgba(74, 66, 58, 0.07);
+    }
+
+    .font-scale-compact {
+      font-size: 0.92rem;
+    }
+
+    .font-scale-normal {
+      font-size: 1rem;
+    }
+
+    .font-scale-large {
+      font-size: 1.08rem;
+    }
+
+    .slide-pane {
+      display: none;
+      width: 100%;
+      animation: pageReveal 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    }
+
+    .slide-pane.is-active-slide {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    button,
+    a,
+    [role="button"] {
+      transition:
+        transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1),
+        background-color 0.16s ease,
+        border-color 0.16s ease,
+        color 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    button:active:not(:disabled),
+    a:active {
+      transform: scale(0.97);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      line-height: 1.2;
+      background-color: rgba(217, 201, 185, 0.88);
+      color: var(--ink);
+      border: 1px solid rgba(141, 123, 104, 0.42);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--paper-dark);
+    }
+
+    .chip-btn.is-on {
+      background-color: rgba(201, 142, 101, 0.25);
+      border-color: rgba(201, 142, 101, 0.85);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .chip-btn.is-secret-on {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper-light);
+      font-weight: 500;
+    }
+
+    mark.search-mark {
+      background-color: rgba(201, 142, 101, 0.38);
+      color: var(--ink);
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    .note-highlight-flash {
+      animation: noteFlash 1.5s ease-out;
+    }
+
+    @keyframes noteFlash {
+      0% {
+        box-shadow: 0 0 0 3px rgba(201, 142, 101, 0.75);
+        background-color: #EFE4D8;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(201, 142, 101, 0);
+      }
+    }
+
+    .cross-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      background-color: rgba(201, 142, 101, 0.2);
+      color: var(--ink);
+      border: 1px solid rgba(201, 142, 101, 0.6);
+      cursor: pointer;
+    }
+
+    .cross-link-chip:hover {
+      background-color: rgba(201, 142, 101, 0.35);
+      border-color: var(--terracotta);
+    }
+
+    .cross-link-missing {
+      background-color: rgba(141, 123, 104, 0.14);
+      color: var(--stamp);
+      border: 1px dashed rgba(141, 123, 104, 0.65);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(141, 123, 104, 0.12);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(122, 111, 102, 0.42);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="ruling-active humidity-balanced font-scale-normal antialiased selection:bg-terracotta/30 selection:text-ink">
+  <div class="min-h-screen flex flex-col">
+    <!-- Шапка: название блокнота, замок сейфа, вкладки разделов -->
+    <header class="relative z-20 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-2 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span
+            class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-paperLight border border-leather/45 text-terracotta font-serif text-base shrink-0"
+            aria-hidden="true"
+          >
+            №
+          </span>
+          <div class="min-w-0">
+            <h1 class="font-serif text-base sm:text-xl font-medium tracking-tight text-ink leading-tight truncate">
+              Библиотечный блокнот
+            </h1>
+            <p class="font-mono text-[10px] sm:text-[11px] text-stamp truncate">
+              КАТАЛОГ · СРОКИ · ССЫЛКИ · СЕЙФ · О ПРОЕКТЕ
+            </p>
+          </div>
+          <span
+            id="notesCountStamp"
+            class="hidden sm:inline-block font-mono text-[11px] text-stamp px-2 py-0.5 rounded bg-paperLight/80 border border-leather/30 shrink-0"
+          >
+            0 ЗАПИСЕЙ
+          </span>
+          <span
+            id="vaultHiddenHeaderBadge"
+            class="hidden font-mono text-[11px] text-stamp px-2 py-0.5 rounded bg-paper/90 border border-leather/35 shrink-0"
+          ></span>
+        </div>
+
+        <button
+          id="vaultLockPill"
+          type="button"
+          aria-pressed="false"
+          class="px-3 py-1.5 rounded-xl font-mono text-[11px] sm:text-xs bg-paperLight/90 hover:bg-paper text-ink border border-leather/45 transition cursor-pointer shrink-0 font-medium"
+        >
+          🔒 Сейф закрыт
+        </button>
+      </div>
+
+      <!-- Навигация по разделам: 01 Блокнот, 02 Настройки, 03 О проекте -->
+      <nav aria-label="Навигация по разделам" class="grid grid-cols-3 gap-1 bg-paperLight/85 p-1 rounded-xl border border-leather/40 w-full">
+        <button
+          id="tabSlide1"
+          type="button"
+          aria-current="page"
+          class="w-full px-2 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-terracotta text-paperLight transition cursor-pointer truncate text-center"
+        >
+          01 · Блокнот
+        </button>
+        <button
+          id="tabSlide2"
+          type="button"
+          class="w-full px-2 py-2 rounded-lg text-[11px] sm:text-xs font-medium text-ink hover:bg-paper transition cursor-pointer truncate text-center"
+        >
+          02 · Настройки
+        </button>
+        <button
+          id="tabSlide3"
+          type="button"
+          class="w-full px-2 py-2 rounded-lg text-[11px] sm:text-xs font-medium text-ink hover:bg-paper transition cursor-pointer truncate text-center"
+        >
+          03 · О проекте
+        </button>
+      </nav>
+    </header>
+
+    <!-- Строка быстрых напоминаний -->
+    <div id="quickReminderRibbon" class="relative z-10 w-full max-w-4xl mx-auto px-3 sm:px-6 pb-2">
+      <div class="rounded-xl bg-paperLight/90 border border-leather/35 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 font-mono text-[11px] text-stamp min-w-0">
+          <span class="shrink-0">⏰ Быстрое напоминание:</span>
+          <span id="reminderSummaryStamp" class="text-ink truncate">нет активных сроков</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <button
+            id="ribbonPreset15m"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-paper hover:bg-paperDark text-ink border border-leather/35 transition cursor-pointer"
+          >
+            +15 мин
+          </button>
+          <button
+            id="ribbonPreset1h"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-paper hover:bg-paperDark text-ink border border-leather/35 transition cursor-pointer"
+          >
+            +1 ч
+          </button>
+          <button
+            id="ribbonPreset9am"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-paper hover:bg-paperDark text-ink border border-leather/35 transition cursor-pointer"
+          >
+            Завтра 09:00
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Панель кода сейфа / разблокировки -->
+    <div
+      id="vaultPromptModal"
+      class="hidden relative z-30 w-full max-w-4xl mx-auto px-3 sm:px-6 pb-2"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="vaultPromptLabel"
+    >
+      <div class="rounded-xl bg-paperLight/95 border border-terracotta/70 px-4 py-3 space-y-2 text-xs shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="vaultPromptLabel" class="font-mono text-[11px] text-ink font-medium">🔒 Сейф</span>
+          <span id="vaultPromptHint" class="text-stamp text-[11px]">Введите пароль доступа к секретным листам</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="vaultPasscodeInput" class="sr-only">Код сейфа</label>
+          <input
+            id="vaultPasscodeInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Введите код сейфа (или оставьте пустым для быстрой проверки)"
+            class="flex-1 min-w-[180px] bg-paper text-ink font-mono text-xs rounded-lg px-3 py-2 border border-leather/45 focus:outline-none focus:border-terracotta"
+          />
+          <button
+            id="vaultUnlockSubmitBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-lg bg-terracotta text-paperLight font-mono text-xs font-medium hover:bg-[#b87d54] transition cursor-pointer"
+          >
+            Открыть
+          </button>
+          <button
+            id="vaultSetupCodeFromPromptBtn"
+            type="button"
+            class="px-3 py-2 rounded-lg bg-paper hover:bg-paperDark text-ink font-mono text-xs border border-leather/40 transition cursor-pointer"
+          >
+            Задать / сменить код
+          </button>
+          <button
+            id="vaultUnlockCancelBtn"
+            type="button"
+            class="px-3 py-2 rounded-lg bg-paper hover:bg-paperDark text-stamp hover:text-ink font-mono text-xs border border-leather/40 transition cursor-pointer"
+          >
+            Отмена
+          </button>
+        </div>
+        <p id="vaultPromptFeedback" class="hidden font-mono text-[11px] text-terracotta"></p>
+      </div>
+    </div>
+
+    <!-- Уведомления вместо alert/confirm -->
+    <div id="statusToastBar" class="hidden relative z-30 w-full max-w-4xl mx-auto px-3 sm:px-6 pb-2">
+      <div class="rounded-xl bg-ink text-paperLight px-4 py-2.5 flex items-center justify-between gap-3 text-xs font-mono">
+        <span id="statusToastMessage" class="break-words"></span>
+        <button
+          id="statusToastCloseBtn"
+          type="button"
+          class="text-paper/80 hover:text-paperLight shrink-0 cursor-pointer"
+          aria-label="Закрыть уведомление"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Основной контейнер экранов -->
+    <main id="slidesViewport" class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 pb-12">
+      <!-- ==================== 01 · БЛОКНОТ ==================== -->
+      <section id="slide1" aria-label="Главный экран блокнота" class="slide-pane is-active-slide space-y-4">
+        <!-- Баннер наступивших напоминаний -->
+        <div
+          id="dueRemindersBar"
+          class="hidden rounded-xl bg-paperLight/95 border border-terracotta/75 px-4 py-3 space-y-2"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-mono text-xs text-ink font-medium">
+              <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+              <span id="dueRemindersTitle">Наступившие напоминания</span>
+            </div>
+            <button
+              id="dismissDueRemindersBtn"
+              type="button"
+              class="font-mono text-[11px] text-stamp hover:text-ink px-2.5 py-1 rounded-lg bg-paper border border-leather/35 transition cursor-pointer"
+            >
+              Скрыть
+            </button>
+          </div>
+          <div id="dueRemindersList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Баннер импорта внешней заметки по ссылке -->
+        <div
+          id="sharedImportBanner"
+          class="hidden rounded-xl bg-paperLight/95 border border-leather/50 px-4 py-3 space-y-2.5"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink font-medium">
+              <span id="sharedSecretBadge" class="hidden px-2 py-0.5 rounded-full bg-ink text-paperLight text-[11px]">
+                🔒 Секретная
+              </span>
+              <span id="sharedHiddenBadge" class="hidden px-2 py-0.5 rounded-full bg-paper border border-leather/40 text-stamp text-[11px]">
+                🙈 Скрытая
+              </span>
+              <span id="sharedImportTitle">Внешняя заметка по ссылке</span>
+            </div>
+            <button
+              id="dismissSharedBannerBtn"
+              type="button"
+              class="font-mono text-[11px] text-stamp hover:text-ink cursor-pointer"
+            >
+              ✕ Закрыть
+            </button>
+          </div>
+          <p id="sharedImportPreview" class="text-xs text-stamp whitespace-pre-line break-words bg-paper/65 rounded-lg p-2.5 border border-leather/25"></p>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <button
+              id="revealSharedSecretBtn"
+              type="button"
+              class="hidden px-2.5 py-1.5 rounded-lg bg-paper hover:bg-paperDark text-ink border border-leather/35 cursor-pointer"
+            >
+              Показать текст
+            </button>
+            <button
+              id="importSharedAsSecretBtn"
+              type="button"
+              class="hidden px-3 py-1.5 rounded-lg bg-ink text-paperLight cursor-pointer"
+            >
+              Сохранить в сейф
+            </button>
+            <button
+              id="importSharedNoteBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-lg bg-terracotta text-paperLight font-medium hover:bg-[#b87d54] cursor-pointer"
+            >
+              Добавить в блокнот
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка создания нового листа -->
+        <div
+          id="composerCard"
+          class="card-surface relative rounded-xl bg-paperLight/95 border border-leather/45 p-4 sm:p-5 space-y-3"
+        >
+          <div
+            id="composerDropOverlay"
+            class="hidden pointer-events-none absolute inset-0 z-20 rounded-xl bg-paperLight/95 border-2 border-dashed border-terracotta flex flex-col items-center justify-center gap-1 text-center p-4"
+          >
+            <span class="font-serif text-base text-ink">Отпустите файл, чтобы подшить к новому листу</span>
+            <span id="dropLimitLabel" class="font-mono text-[11px] text-stamp">Макс. 2 МБ</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 border-b border-leather/20 pb-1.5">
+            <input
+              id="composerTitleInput"
+              type="text"
+              placeholder="Заголовок листа (необязательно)..."
+              aria-label="Заголовок нового листа"
+              class="w-full flex-1 bg-transparent font-serif text-base sm:text-xl text-ink placeholder:text-stamp/70 focus:outline-none"
+            />
+            <span id="composerDraftCodeBadge" class="font-mono text-[11px] text-stamp shrink-0"></span>
+          </div>
+
+          <textarea
+            id="composerBodyTextarea"
+            rows="3"
+            placeholder="Напишите краткую заметку, цитату или пометку для каталога... Используйте [[L-001]] для ссылки на другой лист."
+            aria-label="Текст нового листа"
+            class="w-full bg-transparent text-sm sm:text-[15px] leading-relaxed text-ink placeholder:text-stamp/70 focus:outline-none resize-y"
+          ></textarea>
+
+          <!-- Подшитые файлы к новому листу -->
+          <div id="composerAttachmentsList" class="hidden flex-wrap gap-2 pt-1"></div>
+
+          <!-- Выдвижная панель напоминания -->
+          <div
+            id="composerReminderDrawer"
+            class="hidden rounded-xl bg-paper/85 border border-leather/35 p-3 space-y-2.5 text-xs"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-stamp font-medium">⏰ Срок напоминания для листа</span>
+              <div class="flex flex-wrap items-center gap-1 font-mono text-[11px]">
+                <button
+                  id="compPreset15m"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-paperLight hover:bg-paper text-ink border border-leather/35 cursor-pointer"
+                >
+                  +15 мин
+                </button>
+                <button
+                  id="compPreset1h"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-paperLight hover:bg-paper text-ink border border-leather/35 cursor-pointer"
+                >
+                  +1 ч
+                </button>
+                <button
+                  id="compPreset9am"
+                  type="button"
+                  class="px-2 py-1 rounded-lg bg-paperLight hover:bg-paper text-ink border border-leather/35 cursor-pointer"
+                >
+                  Завтра 09:00
+                </button>
+                <button
+                  id="compPresetClear"
+                  type="button"
+               
