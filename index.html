@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#C98E65" />
   <title>Библиотечный блокнот</title>
   <style>
     :root {
       --paper: #D9C9B9;
-      --paper-light: #E7DACD;
+      --paper-light: #EFE6DC;
       --paper-dark: #C8B5A2;
       --ink: #4A423A;
       --leather: #8D7B68;
@@ -38,8 +39,8 @@
 
     body.ruling-active {
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.09), transparent 40%),
+        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.1), transparent 40%),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
@@ -51,38 +52,38 @@
 
     body.no-ruling-lines {
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.09), transparent 40%);
+        radial-gradient(circle at 12% 10%, rgba(201, 142, 101, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(141, 123, 104, 0.1), transparent 40%);
     }
 
     /* Влажность страниц */
     body.humidity-dry {
-      --paper: #E5D8CA;
-      --paper-light: #F2E9DF;
-      --paper-dark: #D5C5B4;
+      --paper: #E6D9CB;
+      --paper-light: #F5ECE2;
+      --paper-dark: #D6C6B5;
     }
     body.humidity-dry .card-surface {
-      background-color: #F2E9DF;
+      background-color: #F5ECE2;
       border-color: rgba(141, 123, 104, 0.42);
     }
 
     body.humidity-balanced {
       --paper: #D9C9B9;
-      --paper-light: #E7DACD;
+      --paper-light: #EFE6DC;
       --paper-dark: #C8B5A2;
     }
     body.humidity-balanced .card-surface {
-      background-color: #E7DACD;
+      background-color: #EFE6DC;
       border-color: rgba(141, 123, 104, 0.5);
     }
 
     body.humidity-damp {
-      --paper: #CDBB9F;
-      --paper-light: #DFCEB8;
-      --paper-dark: #BEA98D;
+      --paper: #CBB89C;
+      --paper-light: #E2D1BA;
+      --paper-dark: #B9A386;
     }
     body.humidity-damp .card-surface {
-      background-color: #DFCEB8;
+      background-color: #E2D1BA;
       border-color: rgba(112, 99, 88, 0.68);
       box-shadow: inset 0 1px 0 rgba(255, 250, 244, 0.35), 0 4px 12px rgba(74, 66, 58, 0.1);
     }
@@ -112,7 +113,7 @@
       flex-direction: column;
       max-width: 820px;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(48px + env(safe-area-inset-bottom, 0px));
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(52px + env(safe-area-inset-bottom, 0px));
       gap: 10px;
     }
 
@@ -134,25 +135,9 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
-      flex: 1 1 190px;
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--paper-light);
-      border: 1px solid rgba(141, 123, 104, 0.5);
-      color: var(--terracotta);
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 18px;
-      font-weight: 700;
-      flex-shrink: 0;
+      flex: 1 1 200px;
     }
 
     .brand-text {
@@ -175,9 +160,10 @@
       margin: 2px 0 0;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
-      color: var(--stamp);
+      color: var(--terracotta-dark);
       letter-spacing: 0.02em;
       line-height: 1.25;
+      font-weight: 600;
     }
 
     .header-controls {
@@ -194,8 +180,8 @@
       color: var(--stamp);
       padding: 4px 7px;
       border-radius: 6px;
-      background: rgba(231, 218, 205, 0.85);
-      border: 1px solid rgba(141, 123, 104, 0.35);
+      background: rgba(239, 230, 220, 0.9);
+      border: 1px solid rgba(141, 123, 104, 0.38);
       white-space: nowrap;
     }
 
@@ -224,7 +210,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
-      background: rgba(231, 218, 205, 0.92);
+      background: rgba(239, 230, 220, 0.94);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid rgba(141, 123, 104, 0.45);
@@ -254,8 +240,8 @@
     /* Строка быстрых напоминаний */
     .ribbon-box {
       border-radius: 12px;
-      background: rgba(231, 218, 205, 0.92);
-      border: 1px solid rgba(141, 123, 104, 0.4);
+      background: rgba(239, 230, 220, 0.94);
+      border: 1px solid rgba(141, 123, 104, 0.42);
       padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
@@ -686,7 +672,7 @@
       inset: 0;
       z-index: 20;
       border-radius: 14px;
-      background: rgba(231, 218, 205, 0.96);
+      background: rgba(239, 230, 220, 0.96);
       border: 2px dashed var(--terracotta);
       display: flex;
       flex-direction: column;
@@ -708,15 +694,200 @@
       padding: 8px;
       resize: none;
     }
+
+    /* Анимация приветствия / гид по функциям при входе */
+    @keyframes introFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes introPulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 142, 101, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(201, 142, 101, 0);
+      }
+    }
+
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(74, 66, 58, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: var(--paper-light);
+      border: 1px solid rgba(141, 123, 104, 0.65);
+      box-shadow: 0 18px 40px rgba(42, 36, 30, 0.28);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: introFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .intro-step-item {
+      border-radius: 11px;
+      background: rgba(217, 201, 185, 0.72);
+      border: 1px solid rgba(141, 123, 104, 0.38);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      animation: introFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .intro-step-item:nth-child(2) { animation-delay: 0.06s; }
+    .intro-step-item:nth-child(3) { animation-delay: 0.12s; }
+    .intro-step-item:nth-child(4) { animation-delay: 0.18s; }
+    .intro-step-item:nth-child(5) { animation-delay: 0.24s; }
+    .intro-step-item:nth-child(6) { animation-delay: 0.30s; }
+
+    .intro-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .intro-step-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .intro-start-btn {
+      animation: introPulseGlow 2.2s infinite;
+    }
+
+    .credits-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.48;
+    }
   </style>
 </head>
 <body class="ruling-active humidity-balanced font-scale-normal">
+  <!-- Анимированный экран приветствия и руководства по функциям при входе -->
+  <div id="welcomeIntroModal" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="row-between">
+        <span class="badge-tag accent">ПУТЕВОДИТЕЛЬ ПО БЛОКНОТУ</span>
+        <button id="skipIntroTopBtn" type="button" class="mini-btn">Пропустить ✕</button>
+      </div>
+
+      <div>
+        <h2 id="introTitle" class="section-heading" style="font-size: 21px;">Добро пожаловать в «Библиотечный блокнот»</h2>
+        <p class="section-desc">Краткий обзор всех возможностей и того, как ими пользоваться на каждый день.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>📥 1. Создание, закрепление и правка листов</span>
+            <span class="mono-label">01 · Блокнот</span>
+          </div>
+          <p class="intro-step-desc">
+            Введите заголовок и текст в редакторе, нажмите <strong>«📌 Закрепить»</strong> для фиксации вверху списка и сохраните кнопкой <strong>«📥 Сохранить в блокнот»</strong>. У каждой карточки доступны кнопки <strong>«🔗 Ссылка»</strong>, <strong>«✏️ Изменить»</strong> и <strong>«Удалить»</strong>.
+          </p>
+        </div>
+
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>🔗 2. Перекрёстные ссылки между заметками</span>
+            <span class="mono-label">[[L-001]]</span>
+          </div>
+          <p class="intro-step-desc">
+            Каждый лист получает шифр (например, <code>L-001</code>). Нажмите <strong>«🔗 Ссылка на лист»</strong> в редакторе или напишите <code>[[L-001]]</code> вручную — в готовой карточке шифр станет кнопкой для мгновенного перехода к связанной заметке.
+          </p>
+        </div>
+
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>⏰ 3. Быстрые и точные напоминания</span>
+            <span class="mono-label">СРОКИ</span>
+          </div>
+          <p class="intro-step-desc">
+            Используйте верхнюю строку <strong>«Быстрое напоминание»</strong> (<code>+15 мин</code>, <code>+1 ч</code>, <code>Завтра 09:00</code>) или кнопку <strong>«⏰ Напоминание»</strong> в редакторе для выбора точной даты и времени. Когда срок наступит, появится блок с уведомлением.
+          </p>
+        </div>
+
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>📎 4. Прикрепление файлов и передача по ссылке</span>
+            <span class="mono-label">ФАЙЛЫ · ССЫЛКИ</span>
+          </div>
+          <p class="intro-step-desc">
+            Кнопка <strong>«📎 Файлы»</strong> добавляет изображения и документы к листу (также работает перетаскивание). Кнопка <strong>«🔗 Ссылка»</strong> на карточке формирует ссылку для передачи заметки на другое устройство — импортировать её можно по ссылке или в разделе <strong>«02 · Настройки»</strong>.
+          </p>
+        </div>
+
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>🔒 5. Скрытые и секретные листы + Сейф</span>
+            <span class="mono-label">СЕЙФ</span>
+          </div>
+          <p class="intro-step-desc">
+            Отметьте лист как <strong>«🙈 Скрытая»</strong> (исчезает из списка при закрытом сейфе) или <strong>«🔒 Секретная»</strong> (текст маскируется до открытия сейфа). Кнопка <strong>«🔒 Сейф закрыт»</strong> в шапке открывает/закрывает доступ, а пароль задаётся в <strong>«02 · Настройки»</strong>.
+          </p>
+        </div>
+
+        <div class="intro-step-item">
+          <div class="intro-step-head">
+            <span>💧 6. Влажность бумаги, линовка, шрифт и архив</span>
+            <span class="mono-label">02 · Настройки</span>
+          </div>
+          <p class="intro-step-desc">
+            В настройках переключайте влажность страниц (<em>Сухая бумага / Баланс / Влажный архив</em>), линовку, размер шрифта, а также делайте резервные копии каталога в JSON.
+          </p>
+        </div>
+      </div>
+
+      <div class="row-between" style="padding-top: 4px;">
+        <label class="row-wrap mono-label" style="cursor:pointer;">
+          <input id="dontShowIntroCheckbox" type="checkbox" />
+          <span>Больше не показывать при входе</span>
+        </label>
+        <button id="closeIntroStartBtn" type="button" class="primary-btn intro-start-btn">
+          Начать работу →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Шапка -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand-group">
-          <span class="brand-badge" aria-hidden="true">№</span>
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--paper-light);border:1px solid rgba(141,123,104,0.55);font-size:18px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">✏️</div>
           <div class="brand-text">
             <h1 class="brand-title">Библиотечный блокнот</h1>
             <p class="brand-sub">КАТАЛОГ · СРОКИ · ССЫЛКИ · СЕЙФ</p>
@@ -1008,7 +1179,7 @@
           </div>
         </div>
 
-        <!-- Импорт по ссылке вручную (полезно для APK без адресной строки) -->
+        <!-- Импорт по ссылке вручную -->
         <div class="sub-panel">
           <strong>🔗 Вставить ссылку или код заметки вручную</strong>
           <span class="mono-label">Если вам прислали ссылку на заметку в мессенджере — вставьте её сюда:</span>
@@ -1043,6 +1214,16 @@
         </div>
 
         <div class="sub-panel">
+          <strong>👥 Команда и контакты</strong>
+          <ul class="credits-list">
+            <li><strong>Главный разработчик:</strong> Лесников Вячеслав</li>
+            <li><strong>Креативный директор:</strong> Петров Кирилл</li>
+            <li><strong>Связь:</strong> тг <code>@KiAlpe</code> / <code>@ALTRG330</code></li>
+            <li><strong>ТГК:</strong> <a href="https://t.me/ALTRGG" target="_blank" rel="noopener noreferrer" style="color:var(--terracotta-dark);font-weight:600;">t.me/ALTRGG</a></li>
+          </ul>
+        </div>
+
+        <div class="sub-panel">
           <strong>📚 Как устроен каталог</strong>
           <p style="margin:0;font-size:13px;line-height:1.55;">
             Каждая заметка получает собственный библиотечный шифр (например, <code>L-001</code>). Вы можете связывать записи между собой с помощью конструкции <code>[[L-001]]</code> или кнопки <strong>«🔗 Ссылка на лист»</strong> — нажатие на такой шифр мгновенно переносит к нужной карточке и подсвечивает её.
@@ -1065,8 +1246,8 @@
           </div>
         </div>
 
-        <div class="row-between" style="padding-top:4px;">
-          <span class="mono-label">Версия 2.1 · Автономное хранилище устройства</span>
+        <div class="row-between" style="padding-top:4px;flex-wrap:wrap;gap:8px;">
+          <button id="reopenGuideBtn" type="button" class="secondary-btn">✨ Показать анимацию и гид по функциям</button>
           <button type="button" class="primary-btn" data-tab="slide1">Вернуться в блокнот →</button>
         </div>
       </div>
@@ -1081,7 +1262,8 @@
       const STORAGE_KEYS = {
         NOTES: 'lib_notebook_notes_v2',
         SETTINGS: 'lib_notebook_settings_v2',
-        VAULT_PASS: 'lib_notebook_vault_pass_v2'
+        VAULT_PASS: 'lib_notebook_vault_pass_v2',
+        HIDE_INTRO: 'lib_notebook_hide_intro_v1'
       };
 
       const state = {
@@ -1171,8 +1353,7 @@
         if (preset === '1h') {
           return new Date(now.getTime() + 60 * 60 * 1000);
         }
-        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0, 0);
-        return tomorrow;
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0, 0);
       }
 
       function getNextNoteCode() {
@@ -1326,6 +1507,30 @@
         }
       }
 
+      /* ================= АНИМИРОВАННОЕ ПРИВЕТСТВИЕ / ГИД ================= */
+      function openIntroModal() {
+        const modal = $('welcomeIntroModal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        const card = modal.querySelector('.intro-card');
+        if (card) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+        }
+      }
+
+      function closeIntroModal() {
+        const modal = $('welcomeIntroModal');
+        const checkbox = $('dontShowIntroCheckbox');
+        try {
+          if (checkbox && checkbox.checked) {
+            localStorage.setItem(STORAGE_KEYS.HIDE_INTRO, '1');
+          }
+        } catch (e) {}
+        if (modal) modal.classList.add('hidden');
+      }
+
       /* ================= СЕЙФ ================= */
       function updateVaultUI() {
         const pill = $('vaultLockPill');
@@ -1437,7 +1642,6 @@
           remBtn.classList.toggle('is-on', !!state.composer.reminderAt);
         }
 
-        // Бейджи активных свойств в редакторе
         const badgesWrap = $('composerActiveBadges');
         if (badgesWrap) {
           const items = [];
@@ -1462,7 +1666,6 @@
           }
         }
 
-        // Вложения в редакторе
         const attWrap = $('composerAttachmentsList');
         if (attWrap) {
           if (state.composer.attachments.length === 0) {
@@ -1488,7 +1691,6 @@
           }
         }
 
-        // Режим редактирования
         const editBadge = $('editingModeLabel');
         const cancelEdit = $('cancelEditBtn');
         const saveBtn = $('saveNoteBtn');
@@ -1681,7 +1883,6 @@
           escaped = escaped.replace(reSearch, '<mark class="search-mark">$1</mark>');
         }
 
-        // Превращаем [[L-001]] в кликабельные кнопки перехода
         escaped = escaped.replace(/\[\[(L-\d+)\]\]/gi, function (_, codeRaw) {
           const code = codeRaw.toUpperCase();
           const target = state.notes.find(function (n) { return (n.code || '').toUpperCase() === code; });
@@ -1716,7 +1917,6 @@
           return;
         }
 
-        // Сброс фильтров, если карточка отфильтрована
         state.filterCategory = 'all';
         state.searchQuery = '';
         $('filterCategorySelect').value = 'all';
@@ -1743,7 +1943,6 @@
 
         const visibleNotes = state.notes
           .filter(function (note) {
-            // Скрытые листы видны только при открытом сейфе
             if (note.hidden && !state.vaultOpen) return false;
 
             if (cat === 'pinned' && !note.pinned) return false;
@@ -1754,7 +1953,6 @@
             if (cat === 'secret' && !note.secret) return false;
 
             if (q) {
-              // Не ищем внутри секретного текста при закрытом сейфе
               const searchableBody = note.secret && !state.vaultOpen ? '' : (note.body || '');
               const hay = ((note.code || '') + ' ' + (note.title || '') + ' ' + searchableBody).toLowerCase();
               if (hay.indexOf(q) === -1) return false;
@@ -1944,7 +2142,6 @@
         const title = $('noteTitleInput').value.trim();
         const body = $('noteBodyInput').value.trim();
 
-        // Если в редакторе пусто — создаём быструю заметку-черновик со сроком
         if (!title && !body && !state.editingNoteId) {
           const code = getNextNoteCode();
           state.notes.unshift({
@@ -2092,14 +2289,21 @@
 
       /* ================= СОБЫТИЯ И ИНИЦИАЛИЗАЦИЯ ================= */
       function bindEvents() {
-        // Навигация по вкладкам
         document.querySelectorAll('[data-tab]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             switchTab(btn.getAttribute('data-tab'));
           });
         });
 
-        // Сейф
+        $('skipIntroTopBtn').addEventListener('click', closeIntroModal);
+        $('closeIntroStartBtn').addEventListener('click', closeIntroModal);
+        $('reopenGuideBtn').addEventListener('click', function () {
+          const cb = $('dontShowIntroCheckbox');
+          if (cb) cb.checked = false;
+          try { localStorage.removeItem(STORAGE_KEYS.HIDE_INTRO); } catch (e) {}
+          openIntroModal();
+        });
+
         $('vaultLockPill').addEventListener('click', handleVaultPillClick);
         $('vaultUnlockSubmitBtn').addEventListener('click', submitVaultUnlock);
         $('vaultPasscodeInput').addEventListener('keydown', function (e) {
@@ -2114,17 +2318,14 @@
           $('settingsNewPasscode').focus();
         });
 
-        // Закрытие тоста
         $('statusToastCloseBtn').addEventListener('click', function () {
           $('statusToastBar').classList.add('hidden');
         });
 
-        // Быстрые напоминания в верхней ленте
         $('ribbonPreset15m').addEventListener('click', function () { applyQuickReminderFromRibbon('15m'); });
         $('ribbonPreset1h').addEventListener('click', function () { applyQuickReminderFromRibbon('1h'); });
         $('ribbonPreset9am').addEventListener('click', function () { applyQuickReminderFromRibbon('9am'); });
 
-        // Скрыть баннер наступивших напоминаний
         $('dismissDueRemindersBtn').addEventListener('click', function () {
           state.notes.forEach(function (n) {
             if (n.reminderAt && new Date(n.reminderAt).getTime() <= Date.now()) {
@@ -2148,7 +2349,6 @@
           }
         });
 
-        // Инструменты редактора
         $('composerFileInput').addEventListener('change', function (e) {
           handleFilesSelected(e.target.files);
           e.target.value = '';
@@ -2162,7 +2362,6 @@
           updateComposerUI();
         });
 
-        // Drag-and-drop файлов в редактор
         const composerCard = $('composerCard');
         const dropOverlay = $('composerDropOverlay');
         composerCard.addEventListener('dragover', function (e) {
@@ -2182,7 +2381,6 @@
           }
         });
 
-        // Напоминание в редакторе
         $('toggleReminderBtn').addEventListener('click', function () {
           $('reminderDrawer').classList.toggle('hidden');
           $('linkNoteDrawer').classList.add('hidden');
@@ -2208,7 +2406,6 @@
           updateComposerUI();
         });
 
-        // Ссылка из одной заметки в другую
         $('toggleLinkDrawerBtn').addEventListener('click', function () {
           const drawer = $('linkNoteDrawer');
           drawer.classList.toggle('hidden');
@@ -2226,7 +2423,6 @@
           insertCrossLinkIntoBody(btn.getAttribute('data-insert-code'));
         });
 
-        // Закрепить / Скрытая / Секретная
         $('togglePinComposerBtn').addEventListener('click', function () {
           state.composer.pinned = !state.composer.pinned;
           updateComposerUI();
@@ -2240,12 +2436,10 @@
           updateComposerUI();
         });
 
-        // Сохранить / Очистить / Отменить правку
         $('saveNoteBtn').addEventListener('click', saveComposerNote);
         $('clearComposerBtn').addEventListener('click', resetComposer);
         $('cancelEditBtn').addEventListener('click', resetComposer);
 
-        // Поиск и фильтр
         $('searchCatalogInput').addEventListener('input', function (e) {
           state.searchQuery = e.target.value;
           renderNotesFeed();
@@ -2255,7 +2449,6 @@
           renderNotesFeed();
         });
 
-        // Действия в ленте карточек
         $('notesFeedContainer').addEventListener('click', function (e) {
           const jumpBtn = e.target.closest('[data-jump-code]');
           if (jumpBtn) {
@@ -2291,7 +2484,6 @@
           }
         });
 
-        // Модалка передачи ссылки
         $('closeShareModalBtn').addEventListener('click', function () {
           $('shareNoteModal').classList.add('hidden');
         });
@@ -2314,13 +2506,12 @@
         $('nativeShareBtn').addEventListener('click', function () {
           const url = $('shareLinkOutput').value;
           if (navigator.share) {
-            navigator.share({ title: 'Заметка из Библиотечного блокнота', url: url }).catch(function () {});
+            navigator.share({ title: 'Библиотечный блокнот', url: url }).catch(function () {});
           } else {
             $('copyShareLinkBtn').click();
           }
         });
 
-        // Баннер входящей ссылки
         $('dismissSharedBannerBtn').addEventListener('click', function () {
           state.pendingSharedNote = null;
           $('sharedImportBanner').classList.add('hidden');
@@ -2336,7 +2527,6 @@
           importPendingSharedNote(true);
         });
 
-        // Настройки: влажность, линовка, шрифт
         document.querySelectorAll('[data-humidity]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.settings.humidity = btn.getAttribute('data-humidity');
@@ -2360,7 +2550,6 @@
           });
         });
 
-        // Настройки: код сейфа
         $('savePasscodeBtn').addEventListener('click', function () {
           const val = $('settingsNewPasscode').value.trim();
           if (!val) {
@@ -2383,7 +2572,6 @@
           showToast('🔓 Код сейфа сброшен.');
         });
 
-        // Ручной импорт ссылки в настройках
         $('manualImportBtn').addEventListener('click', function () {
           const raw = $('manualShareInput').value;
           if (parseAndShowIncomingShare(raw)) {
@@ -2394,7 +2582,6 @@
           }
         });
 
-        // Экспорт и импорт резервной копии JSON
         $('exportBackupBtn').addEventListener('click', function () {
           const blob = new Blob([JSON.stringify({ notes: state.notes, settings: state.settings }, null, 2)], {
             type: 'application/json'
@@ -2463,12 +2650,18 @@
         bindEvents();
         checkRemindersNow();
 
-        // Проверка входящей заметки в URL (#note=...)
         if (window.location.hash && window.location.hash.indexOf('#note=') === 0) {
           parseAndShowIncomingShare(window.location.hash);
         }
 
-        // Периодическая проверка сроков напоминаний
+        let skipIntro = false;
+        try {
+          skipIntro = localStorage.getItem(STORAGE_KEYS.HIDE_INTRO) === '1';
+        } catch (e) {}
+        if (!skipIntro) {
+          openIntroModal();
+        }
+
         setInterval(checkRemindersNow, 20000);
       }
 
