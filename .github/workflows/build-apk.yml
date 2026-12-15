@@ -43,22 +43,7 @@ jobs:
           if [ -f "index.html" ]; then
             cp index.html www/index.html
           else
-            python3 - << 'PY'
-html = """<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Библиотечный блокнот</title>
-</head>
-<body>
-  <h1>Библиотечный блокнот</h1>
-</body>
-</html>
-"""
-with open("www/index.html", "w", encoding="utf-8") as f:
-    f.write(html.strip() + "\n")
-PY
+            printf '%s\n' '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Library Notebook</title></head><body><h1>Library Notebook</h1></body></html>' > www/index.html
           fi
 
       - name: Build Capacitor Android Project
@@ -69,7 +54,7 @@ PY
           fi
           npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
-            npx cap init "Библиотечный блокнот" "com.libnotebook.app" --web-dir www
+            npx cap init "Library Notebook" "com.libnotebook.app" --web-dir www
           fi
           if [ ! -d "android" ]; then
             npx cap add android
@@ -141,3 +126,4 @@ PY
           name: Bibliotechniy-Bloknot-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
