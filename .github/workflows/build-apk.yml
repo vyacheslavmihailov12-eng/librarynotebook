@@ -1,22 +1,23 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: "22"
 
@@ -32,8 +33,18 @@ jobs:
           SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+
+          SDKMANAGER=""
           if [ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          elif command -v sdkmanager >/dev/null 2>&1; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          else
+            echo "Warning: sdkmanager not found, skipping license acceptance"
           fi
 
       - name: Prepare web directory
@@ -63,6 +74,7 @@ jobs:
       - name: Apply custom app icon
         run: |
           set -e
+
           ICON_SRC=""
           for f in 1797274653253.jpg icon.png icon.jpg cover.png cover.jpg 3928.jpg; do
             if [ -f "$f" ]; then
@@ -71,41 +83,77 @@ jobs:
             fi
           done
 
-          if [ -n "$ICON_SRC" ]; then
-            echo "Found icon: $ICON_SRC"
-            IM_CMD=""
+          if [ -z "$ICON_SRC" ]; then
+            echo "Icon not found, keeping default Capacitor icon"
+            exit 0
+          fi
+          echo "Found icon: $ICON_SRC"
+
+          IM_CMD=""
+          if command -v magick >/dev/null 2>&1; then
+            IM_CMD="magick"
+          elif command -v convert >/dev/null 2>&1; then
+            IM_CMD="convert"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
             if command -v magick >/dev/null 2>&1; then
               IM_CMD="magick"
-            elif command -v convert >/dev/null 2>&1; then
+            else
               IM_CMD="convert"
             fi
-
-            if [ -z "$IM_CMD" ]; then
-              sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick || true
-              if command -v magick >/dev/null 2>&1; then
-                IM_CMD="magick"
-              elif command -v convert >/dev/null 2>&1; then
-                IM_CMD="convert"
-              fi
-            fi
-
-            if [ -n "$IM_CMD" ]; then
-              shopt -s nullglob
-              for dir in android/app/src/main/res/mipmap-*; do
-                if [ -d "$dir" ]; then
-                  rm -f "$dir/ic_launcher.webp" "$dir/ic_launcher_round.webp" "$dir/ic_launcher_foreground.webp"
-                  "$IM_CMD" "$ICON_SRC" -resize 512x512^ -gravity center -extent 512x512 "$dir/ic_launcher.png" || true
-                  "$IM_CMD" "$ICON_SRC" -resize 512x512^ -gravity center -extent 512x512 "$dir/ic_launcher_round.png" || true
-                  "$IM_CMD" "$ICON_SRC" -resize 512x512^ -gravity center -extent 512x512 "$dir/ic_launcher_foreground.png" || true
-                fi
-              done
-              shopt -u nullglob
-            else
-              echo "Warning: ImageMagick not available; skipping icon conversion."
-            fi
-          else
-            echo "Icon not found"
           fi
+
+          RES="android/app/src/main/res"
+
+          # Delete the default launcher icons in the density folders only.
+          # mipmap-anydpi-v26 holds the adaptive-icon XML and must NOT get PNGs,
+          # otherwise Gradle fails with "Duplicate resources".
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            rm -f "$RES/mipmap-$d"/ic_launcher*.png "$RES/mipmap-$d"/ic_launcher*.webp
+          done
+
+          make_icons() {
+            DENSITY="$1"; LEGACY="$2"; FG="$3"
+            DIR="$RES/mipmap-$DENSITY"
+            mkdir -p "$DIR"
+            HALF=$((LEGACY / 2))
+            INNER=$((FG * 61 / 100))
+
+            # Square legacy icon
+            "$IM_CMD" "$ICON_SRC" -resize "${LEGACY}x${LEGACY}^" -gravity center \
+              -extent "${LEGACY}x${LEGACY}" "$DIR/ic_launcher.png"
+
+            # Round legacy icon
+            "$IM_CMD" "$DIR/ic_launcher.png" -alpha set \
+              \( -size "${LEGACY}x${LEGACY}" xc:none -fill white \
+                 -draw "circle ${HALF},${HALF} ${HALF},0" \) \
+              -compose DstIn -composite "$DIR/ic_launcher_round.png"
+
+            # Adaptive foreground: picture inside the safe zone on a transparent canvas
+            "$IM_CMD" "$ICON_SRC" -resize "${INNER}x${INNER}^" -gravity center \
+              -extent "${INNER}x${INNER}" -background none \
+              -extent "${FG}x${FG}" "$DIR/ic_launcher_foreground.png"
+          }
+
+          make_icons mdpi    48 108
+          make_icons hdpi    72 162
+          make_icons xhdpi   96 216
+          make_icons xxhdpi 144 324
+          make_icons xxxhdpi 192 432
+
+          # Background of the adaptive icon: paper colour of the cover
+          if [ -f "$RES/values/ic_launcher_background.xml" ]; then
+            cat > "$RES/values/ic_launcher_background.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#F3E5CB</color>
+          </resources>
+          XML
+          fi
+
+          echo "Launcher resources after replacement:"
+          find "$RES" -name 'ic_launcher*' | sort
 
       - name: Sync Capacitor
         run: |
@@ -114,10 +162,10 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          set -e
+          set -eo pipefail
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --console=plain
+          ./gradlew assembleDebug --console=plain --stacktrace
           ls -lh app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK artifact
