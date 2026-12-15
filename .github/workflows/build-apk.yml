@@ -35,7 +35,7 @@ npx cap add android
 - name: Apply custom app icon
 run: |
 ICON_SRC=""
-for f in icon.png icon.jpg cover.png cover.jpg 3928.jpg; do
+for f in 1797274653253.jpg icon.png icon.jpg cover.png cover.jpg 3928.jpg; do
 if [ -f "$f" ]; then ICON_SRC="$f"; break; fi
 done
 if [ -n "$ICON_SRC" ]; then
@@ -49,7 +49,7 @@ convert "$ICON_SRC" -resize 512x512^ -gravity center -extent 512x512 "$dir/ic_la
 fi
 done
 else
-echo "Файл иконки (icon.png / cover.jpg) не найден в корне репозитория."
+echo "Файл иконки не найден в корне репозитория."
 fi
 - name: Sync Capacitor
 run: npx cap sync
